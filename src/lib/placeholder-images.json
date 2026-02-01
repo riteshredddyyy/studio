@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "cta-can",
+      "description": "A blueberry hydration drink can against a blue background.",
+      "imageUrl": "https://images.unsplash.com/photo-1661201029816-6836b2b0f8f9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkcmluayUyMGNhbnxlbnwwfHx8fDE3Njk5ODk0ODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drink can"
+    }
+  ]
 }
