@@ -16,7 +16,7 @@ export const drinkVariants: DrinkVariant[] = [
     description:
       'A bold, refreshing cherry hydration drink with a clean, crisp finish. Balanced sweetness with a sharp edge, designed to hydrate without heaviness and cut through the chaos with clarity.',
     themeColor: '0 84% 60%',
-    webpBaseUrl: 'https://eooummyapmrjtpphvdek.supabase.co/storage/v1/object/public/Uncloud%20Cherry/cherry/frame_{frame}_delay-0.041s.webp',
+    webpBaseUrl: 'https://eooummyapmrjtpphvdek.supabase.co/storage/v1/object/public/Uncloud%20cherry/cherry/frame_{frame}_delay-0.041s.webp',
     frameCount: 240,
   },
   {

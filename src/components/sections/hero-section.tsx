@@ -60,7 +60,7 @@ export default function HeroSection({ currentVariantIndex, setCurrentVariantInde
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
     const img = imageFrames.current[frameIndex];
-    if (ctx && img && img.complete) {
+    if (ctx && img && img.complete && img.naturalWidth !== 0) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const hRatio = canvas.width / img.width;
       const vRatio = canvas.height / img.height;
