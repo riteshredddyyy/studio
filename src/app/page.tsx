@@ -10,7 +10,7 @@ import NutritionSection from '@/components/sections/nutrition-section';
 import ReviewsSection from '@/components/sections/reviews-section';
 import FaqSection from '@/components/sections/faq-section';
 import CtaSection from '@/components/sections/cta-section';
-import { drinkVariants } from '@/lib/drink-data';
+import { drinkVariants, SCROLL_ANIMATION_HEIGHT } from '@/lib/drink-data';
 
 export default function Home() {
   const [currentVariantIndex, setCurrentVariantIndex] = useState(0);
@@ -40,12 +40,14 @@ export default function Home() {
           currentVariantIndex={currentVariantIndex}
           setCurrentVariantIndex={setCurrentVariantIndex}
         />
-        <AboutSection />
-        <IngredientsSection />
-        <NutritionSection />
-        <ReviewsSection />
-        <FaqSection />
-        <CtaSection />
+        <div className="relative z-10 bg-background" style={{ marginTop: `-${SCROLL_ANIMATION_HEIGHT * 100}vh`}}>
+          <AboutSection />
+          <IngredientsSection />
+          <NutritionSection />
+          <ReviewsSection />
+          <FaqSection />
+          <CtaSection />
+        </div>
       </div>
       <Footer />
     </main>

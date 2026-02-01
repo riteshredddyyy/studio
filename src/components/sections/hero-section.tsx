@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { ArrowLeft, ArrowRight, ChevronRight, Loader2 } from 'lucide-react';
-import { drinkVariants } from '@/lib/drink-data';
+import { drinkVariants, SCROLL_ANIMATION_HEIGHT } from '@/lib/drink-data';
 import { Button } from '@/components/ui/button';
 import LoadingScreen from '@/components/loading-screen';
 import { cn } from '@/lib/utils';
@@ -12,8 +12,6 @@ interface HeroSectionProps {
   currentVariantIndex: number;
   setCurrentVariantIndex: React.Dispatch<React.SetStateAction<number>>;
 }
-
-const SCROLL_ANIMATION_HEIGHT = 2; // in vh units, e.g., 2 means 200vh
 
 export default function HeroSection({ currentVariantIndex, setCurrentVariantIndex }: HeroSectionProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
