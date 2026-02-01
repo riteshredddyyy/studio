@@ -47,7 +47,6 @@ export default function HeroSection({ currentVariantIndex, setCurrentVariantInde
       };
       img.onerror = () => {
         // Handle image loading error if necessary
-        console.error(`Failed to load image: ${img.src}`);
         loadedCount++;
         setLoadingProgress((loadedCount / numFrames) * 100);
         if (loadedCount === numFrames) {
