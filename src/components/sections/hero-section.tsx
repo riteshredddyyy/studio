@@ -30,27 +30,21 @@ export default function HeroSection({ currentVariantIndex, setCurrentVariantInde
     const numFrames = currentVariant.frameCount;
     imageFrames.current = [];
     
+    const onImageLoadOrError = () => {
+      loadedCount++;
+      setLoadingProgress((loadedCount / numFrames) * 100);
+      if (loadedCount === numFrames) {
+        onComplete();
+      }
+    };
+
     for (let i = 0; i < numFrames; i++) {
       const img = new Image();
       const frameIndex = padFrame(i);
       img.src = currentVariant.webpBaseUrl.replace('{frame}', frameIndex);
       imageFrames.current.push(img);
-
-      img.onload = () => {
-        loadedCount++;
-        setLoadingProgress((loadedCount / numFrames) * 100);
-        if (loadedCount === numFrames) {
-          onComplete();
-        }
-      };
-      img.onerror = () => {
-        // Handle image loading error if necessary
-        loadedCount++;
-        setLoadingProgress((loadedCount / numFrames) * 100);
-        if (loadedCount === numFrames) {
-          onComplete();
-        }
-      };
+      img.onload = onImageLoadOrError;
+      img.onerror = onImageLoadOrError;
     }
   }, [currentVariant]);
 
@@ -109,34 +103,32 @@ export default function HeroSection({ currentVariantIndex, setCurrentVariantInde
     setIsTextVisible(false);
     setIsSwitching(true);
     setCurrentVariantIndex(newIndex);
-    
-    // This effect will be triggered by change in currentVariantIndex
-    // We pre-load new images in a separate effect
-    // We can show a loading spinner here
   }, [setCurrentVariantIndex]);
 
   useEffect(() => {
-    // This effect runs when the variant changes
-    if (isLoaded) { // Only run for subsequent loads, not the initial one
+    if (isLoaded) {
         const newVariant = drinkVariants[currentVariantIndex];
         let loadedCount = 0;
         const numFrames = newVariant.frameCount;
         const newFrames: HTMLImageElement[] = [];
+
+        const onImageLoadOrError = () => {
+            loadedCount++;
+            if (loadedCount === numFrames) {
+                imageFrames.current = newFrames;
+                setIsSwitching(false);
+                handleScroll();
+                setTimeout(() => setIsTextVisible(true), 100);
+            }
+        };
 
         for (let i = 0; i < numFrames; i++) {
             const img = new Image();
             const frameIndex = padFrame(i);
             img.src = newVariant.webpBaseUrl.replace('{frame}', frameIndex);
             newFrames.push(img);
-            img.onload = () => {
-                loadedCount++;
-                if (loadedCount === numFrames) {
-                    imageFrames.current = newFrames;
-                    setIsSwitching(false);
-                    handleScroll(); // Draw first frame of new sequence
-                    setTimeout(() => setIsTextVisible(true), 100);
-                }
-            };
+            img.onload = onImageLoadOrError;
+            img.onerror = onImageLoadOrError;
         }
     }
   }, [currentVariantIndex, isLoaded, handleScroll]);

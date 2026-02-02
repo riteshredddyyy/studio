@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { UncloudLogo, TwitterIcon, InstagramIcon, FacebookIcon } from '@/components/icons';
+import { TwitterIcon, InstagramIcon, FacebookIcon } from '@/components/icons';
 
 const footerLinks = [
   { href: '#', label: 'About' },
@@ -14,7 +14,9 @@ export default function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
-            <UncloudLogo className="h-6 w-auto" />
+            <span className="font-headline text-2xl font-bold tracking-tight">
+              UNCLOUD
+            </span>
           </div>
           <nav className="flex flex-wrap justify-center gap-4 md:gap-6">
             {footerLinks.map((link) => (

@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Moon, Sun } from 'lucide-react';
-import { UncloudLogo } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -60,8 +59,10 @@ export default function Header({ onThemeToggle, currentTheme }: HeaderProps) {
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2" aria-label="Uncloud Home">
-          <UncloudLogo className="h-6 w-auto text-foreground" />
+        <Link href="/" className="flex items-center gap-2" aria-label="UNCLOUD Home">
+          <span className="font-headline text-2xl font-bold tracking-tight text-foreground">
+            UNCLOUD
+          </span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
